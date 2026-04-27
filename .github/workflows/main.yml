@@ -1,0 +1,30 @@
+name: Compilation check
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+env:
+  EXECUTABLES: "raytracer"
+
+jobs:
+  build:
+    runs-on: self-hosted
+    container:
+      image: epitechcontent/epitest-docker:latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Test compilation
+      run: |
+        timeout 2m make
+    - name: Clean compilation
+      run: make clean
+    - name: Loop for executable
+      run: |
+        for exec in $EXECUTABLES; do
+          if [ ! -x "$exec" ]; then
+            exit 1
+          fi
+        done
