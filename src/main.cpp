@@ -16,12 +16,14 @@ void write_color(const Math::Vector3D &color)
 int main()
 {
     Camera cam;
-    RayTracer::Sphere s(Math::Point3D(100, 40, 0), 0.5);
-    std::cout << "P3\n1920 1080\n255\n";
-    for (int y = cam._origin.y; y < cam._origin.y + cam._resolution[1]; y++) {
-        for (int x = cam._origin.x; x < cam._origin.x + cam._resolution[0]; x++) {
-            double u = x / (cam._origin.x + cam._resolution[0]);
-            double v = y / (cam._origin.y + cam._resolution[1]);
+    RayTracer::Sphere s(Math::Point3D(0, 0, -1), 0.2);
+    int width = cam._resolution[0];
+    int height = cam._resolution[1];
+    std::cout << "P3\n" << width << " " << height << "\n255\n";
+    for (int y = height - 1; y >= 0; y--) {
+        for (int x = 0; x < width; x++) {
+            double u = static_cast<double>(x) / (width - 1);
+            double v = static_cast<double>(y) / (height - 1);
             RayTracer::Ray r = cam.ray(u, v);
             if (s.hit(r)) {
                 write_color(Math::Vector3D(255, 0, 0));

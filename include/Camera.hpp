@@ -10,10 +10,16 @@
 #include "Point3D.hpp"
 #include "Rectangle3D.hpp"
 #include <vector>
+#define ONE_FOURTY {256, 144}
+#define FOUR_EIGHTY {854, 480}
+#define HD {1920, 1080}
+#define QHD {2560, 1440}
+#define FOUR_K {3840, 2160}
+#define EIGHT_K {7680, 4320}
 
 class Camera {
     public:
-        Camera() : _origin(Math::Point3D(0, 0, 0)), _rotation(0), _resolution({1920, 1080}), _fov(90), _screen(_origin) {};
+        Camera() : _origin(Math::Point3D(0, 0, 0)), _rotation(0), _resolution(QHD), _fov(90), _screen(_origin) {};
         Camera(Math::Point3D point, double rotation, std::vector<int> resolution, int fov)
             : _origin(point), _rotation(rotation), _resolution(resolution), _fov(fov), _screen(_origin) {};
         ~Camera() = default;

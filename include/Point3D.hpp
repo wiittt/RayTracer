@@ -17,7 +17,7 @@ class Point3D {
         Point3D(const Math::Point3D &other) : x(other.x), y(other.y), z(other.z) {};
         ~Point3D() = default;
 
-        Point3D operator+(const Math::Vector3D &other) {
+        Point3D operator+(const Math::Vector3D &other) const {
             Point3D point((x + other.x), (y + other.y), (z + other.z));
             return point;
         }
