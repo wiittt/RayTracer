@@ -3,5 +3,4 @@ compile_commands.json
 *.o
 .cache
 .vscode
-*.md
 *.so
