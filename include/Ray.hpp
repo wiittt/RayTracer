@@ -22,6 +22,8 @@ class Ray {
         Math::Vector3D _direction;
     protected:
     private:
+        double intensity;
+        Math::Vector3D color;
 };
 }
 

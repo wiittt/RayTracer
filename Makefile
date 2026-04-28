@@ -14,7 +14,7 @@ CXX 	= clang++
 
 OBJ     = $(SRC:.cpp=.o)
 
-CXXFLAGS   = -std=c++20 -Wall -Wextra -Werror -iquote include/
+CXXFLAGS   = -std=c++20 -Wall -Wextra -Werror -iquote include/ -Iinclude/interface/
 
 all: $(NAME)
 
