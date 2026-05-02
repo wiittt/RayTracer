@@ -11,6 +11,7 @@
 #include "Ray.hpp"
 #include "Material.hpp"
 
+namespace RayTracer {
 class IPrimitive {
     public:
         virtual ~IPrimitive() = default;
@@ -28,13 +29,7 @@ class IPrimitive {
         virtual void setRotation(double rotation) = 0;
         virtual void setOpacity(double opacity) = 0;
         virtual void setMaterial(const Material &material) = 0;
-
-    private:
-        Math::Point3D _pos;
-        double _scale;
-        double _rotation;
-        double _opacity;
-        Material _material;
 };
+}
 
 #endif /* !IPRIMITIVE_HPP_ */
