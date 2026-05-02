@@ -16,7 +16,7 @@ void write_color(const Math::Vector3D &color)
 int main()
 {
     Camera cam;
-    RayTracer::Sphere s(Math::Point3D(0, 0, -1), 0.2, RayTracer::Material(), 1);
+    RayTracer::Sphere s(Math::Point3D(0, 0, -1), 0.2, RayTracer::Material());
     int width = cam._resolution[0];
     int height = cam._resolution[1];
     std::cout << "P3\n" << width << " " << height << "\n255\n";

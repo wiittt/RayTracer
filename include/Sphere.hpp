@@ -14,11 +14,10 @@ namespace RayTracer {
 class Sphere : public APrimitive {
     public:
         Sphere() = default;
-        Sphere(const Math::Point3D &center, const double &radius, const Material &material, const double opacity) {
+        Sphere(const Math::Point3D &center, const double &radius, const Material &material) {
             _pos = center;
             _scale = radius;
             _material = material;
-            _opacity = opacity;
         };
         ~Sphere() = default;
 
