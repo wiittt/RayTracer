@@ -10,25 +10,24 @@
 #include "IPrimitive.hpp"
 
 namespace RayTracer {
-class APrimitive {
+class APrimitive : public IPrimitive {
     public:
         ~APrimitive() = default;
 
-        Math::Point3D getPosition() const {};
-        double getScale() const {};
-        Math::Vector3D getRotation() const {};
-        double getOpacity() const {};
-        Material getMaterial() const {};
+        Math::Point3D getPosition() const;
+        double getScale() const;
+        Math::Vector3D getRotation() const;
+        double getOpacity() const;
+        Material getMaterial() const;
 
-        void setPosition(const Math::Point3D &pos) {};
-        void setScale(double scale) {};
-        void setRotation(Math::Vector3D &rotation) {};
-        void setOpacity(double opacity) {};
-        void setMaterial(const Material &material) {};
+        void setPosition(const Math::Point3D &pos);
+        void setScale(double scale);
+        void setRotation(Math::Vector3D &rotation);
+        void setOpacity(double opacity);
+        void setMaterial(const Material &material);
 
     protected:
         APrimitive() = default;
-    private:
         Math::Point3D _pos;
         double _scale;
         Math::Vector3D _rotation;

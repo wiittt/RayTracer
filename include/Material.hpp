@@ -9,6 +9,7 @@
 #define MATERIAL_HPP_
 #include "Vector3D.hpp"
 
+namespace RayTracer {
 class Material {
     public:
         Material() : _color(0, 0, 0), _reflectivity(0), _transparency(0), _luminescence(0) {};
@@ -36,5 +37,6 @@ class Material {
         double _transparency;
         double _luminescence;
 };
+}
 
 #endif /* !MATERIAL_HPP_ */

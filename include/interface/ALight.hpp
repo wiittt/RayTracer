@@ -9,7 +9,7 @@
 #define ALIGHT_HPP_
 #include "ILight.hpp"
 
-class ALight {
+class ALight : public ILight {
     public:
         ~ALight() = default;
 
@@ -31,7 +31,6 @@ class ALight {
     
     protected:
         ALight() = default;
-    private:
         Math::Vector3D _color;
         double _intensity;
 };
