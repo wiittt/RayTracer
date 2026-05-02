@@ -28,7 +28,7 @@ double RayTracer::APrimitive::getOpacity() const
     return _opacity;
 }
 
-Material RayTracer::APrimitive::getMaterial() const
+RayTracer::Material RayTracer::APrimitive::getMaterial() const
 {
     return _material;
 }
@@ -42,6 +42,8 @@ void RayTracer::APrimitive::setPosition(const Math::Point3D &pos)
 
 void RayTracer::APrimitive::setScale(double scale)
 {
+    if (scale < 0)
+        return;
     _scale = scale;
 }
 
@@ -52,10 +54,15 @@ void RayTracer::APrimitive::setRotation(Math::Vector3D &rotation)
 
 void RayTracer::APrimitive::setOpacity(double opacity)
 {
-    _opacity = opacity;
+    if (opacity > 1)
+        _opacity = 1;
+    else if (opacity < 0)
+        _opacity = 0;
+    else
+        _opacity = opacity;
 }
 
-void RayTracer::APrimitive::setMaterial(const Material &material)
+void RayTracer::APrimitive::setMaterial(const RayTracer::Material &material)
 {
     _material = material;
 }
