@@ -16,13 +16,13 @@ class APrimitive {
 
         Math::Point3D getPosition() const {};
         double getScale() const {};
-        double getRotation() const {};
+        Math::Vector3D getRotation() const {};
         double getOpacity() const {};
         Material getMaterial() const {};
 
         void setPosition(const Math::Point3D &pos) {};
         void setScale(double scale) {};
-        void setRotation(double rotation) {};
+        void setRotation(Math::Vector3D &rotation) {};
         void setOpacity(double opacity) {};
         void setMaterial(const Material &material) {};
 
@@ -31,7 +31,7 @@ class APrimitive {
     private:
         Math::Point3D _pos;
         double _scale;
-        double _rotation;
+        Math::Vector3D _rotation;
         double _opacity;
         Material _material;
 };

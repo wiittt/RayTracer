@@ -18,7 +18,7 @@ double RayTracer::APrimitive::getScale() const
     return _scale;
 }
 
-double RayTracer::APrimitive::getRotation() const
+Math::Vector3D RayTracer::APrimitive::getRotation() const
 {
     return _rotation;
 }
@@ -45,7 +45,7 @@ void RayTracer::APrimitive::setScale(double scale)
     _scale = scale;
 }
 
-void RayTracer::APrimitive::setRotation(double rotation)
+void RayTracer::APrimitive::setRotation(Math::Vector3D &rotation)
 {
     _rotation = rotation;
 }
