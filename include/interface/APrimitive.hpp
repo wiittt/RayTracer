@@ -18,11 +18,14 @@ class APrimitive : public IPrimitive {
         double getScale() const;
         Math::Vector3D getRotation() const;
         Material getMaterial() const;
+        std::string getType() const;
 
         void setPosition(const Math::Point3D &pos);
         void setScale(double scale);
         void setRotation(Math::Vector3D &rotation);
         void setMaterial(const Material &material);
+
+        double getDistance(const Math::Point3D &a, const Math::Point3D &b) const;
 
     protected:
         APrimitive() = default;
@@ -30,6 +33,8 @@ class APrimitive : public IPrimitive {
         double _scale;
         Math::Vector3D _rotation;
         Material _material;
+        std::string _type;
+
 };
 }
 

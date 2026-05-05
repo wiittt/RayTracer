@@ -7,14 +7,6 @@
 
 #include "Material.hpp"
 
-
-Math::Vector3D RayTracer::Material::computeColor(Math::Vector3D &otherColor) const
-{
-    (void)otherColor;
-    return Math::Vector3D();
-}
-
-
 // Setters
 void RayTracer::Material::setColor(const Math::Vector3D &color)
 {

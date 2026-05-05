@@ -17,10 +17,6 @@ class Material {
             : _color(color), _reflectivity(reflectivity), _transparency(transparency), _luminescence(luminescence) {};
         ~Material() = default;
 
-        Math::Vector3D computeColor(Math::Vector3D &otherColor) const;
-        // Calcule la couleur finale au point d'intersection en fonction de la lumière
-        // Color computeColor(const IShape &shape, const Math::Vector3D &hitPoint, const ILight &light) const;
-
         void setColor(const Math::Vector3D &color);
         void setReflectivity(double reflectivity);
         void setTransparency(double transparency);
