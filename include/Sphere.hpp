@@ -14,7 +14,9 @@ namespace RayTracer {
 class Sphere : public APrimitive {
     public:
         Sphere() = default;
-        Sphere(const Math::Point3D &center, const double &radius, const Material &material, const std::string &type = "Sphere") {
+        Sphere(const Math::Point3D &center, const double &radius,
+        const Material &material, const std::string &type = "Sphere")
+        {
             _pos = center;
             _scale = radius;
             _material = material;
@@ -23,9 +25,10 @@ class Sphere : public APrimitive {
         };
         ~Sphere() = default;
 
-        std::pair<Math::Point3D, RayTracer::Ray> hit(RayTracer::Ray &ray) const;
-        //RayTracer::Ray bounceRay(Math::Point3D &hitPoint, Math::Vector3D &reflectedDir) const;
-
+        hitInfo hit(const RayTracer::Ray &ray) const;
+        Math::Vector3D getRandomizedReflection(const Math::Vector3D &normalVect,
+            const Math::Vector3D &reflectedDirection) const;
+        
     private:
 };
 }
