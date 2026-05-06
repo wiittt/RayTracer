@@ -23,7 +23,7 @@ class Plane : public APrimitive {
         };
         ~Plane() = default;
 
-        bool hit(const RayTracer::Ray &ray) const;
+        hitInfo hit(const RayTracer::Ray &ray) const;
 
     private:
         Math::Vector3D _normal;
