@@ -22,12 +22,12 @@ void Parsing::parseFile(const std::string &path)
         std::cerr << "Read Error" << path << std::endl;
         return;
     } catch(const libconfig::ParseException &pex) {
-        std::cerr << "Erreur de parsing à " << pex.getFile() << ":" << pex.getLine()
+        std::cerr << "Parsing Error at " << pex.getFile() << ":" << pex.getLine()
                   << " - " << pex.getError() << std::endl;
         return;
     }
     if (getCamera(cfg)) {
         //Rajouter l'appel a la Factory ici pour la camera
-        std::cout << "Caméra chargée avec succès !" << std::endl;
+        std::cout << "Camera parsed" << std::endl;
     }
 }

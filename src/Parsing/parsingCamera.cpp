@@ -20,7 +20,7 @@ std::unordered_map<std::string, float> getCamPosition(const libconfig::Config &c
 
         return camPos;
     } catch (const libconfig::SettingNotFoundException &nfex) {
-        std::cout << "Position not founded" << std::endl;
+        std::cout << "Position not found" << std::endl;
     }
 }
 
