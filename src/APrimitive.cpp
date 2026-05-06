@@ -28,6 +28,19 @@ RayTracer::Material RayTracer::APrimitive::getMaterial() const
     return _material;
 }
 
+std::string RayTracer::APrimitive::getType() const
+{
+    return _type;
+}
+
+double RayTracer::APrimitive::getDistance(const Math::Point3D &a, const Math::Point3D &b) const
+{   
+    double distanceX = a.x - b.x;
+    double distanceY = a.y - b.y;
+    double distanceZ = a.z - b.z;
+
+    return distanceX * distanceX + distanceY * distanceY + distanceZ * distanceZ;
+}
 
 // Setters
 void RayTracer::APrimitive::setPosition(const Math::Point3D &pos)
