@@ -49,7 +49,7 @@ RayTracer::hitInfo RayTracer::Sphere::hit(const RayTracer::Ray &ray) const
     Math::Vector3D normalVect(hitPoint.x - _pos.x, hitPoint.y - _pos.y, hitPoint.z - _pos.z);
     normalVect = normalVect * (1.0 / normalVect.getMagnitude());
     Math::Vector3D reflectedDirection = ray._direction - (normalVect * (2.0 * ray._direction.getDot(normalVect)));
-    
+
     // on obtient la direction parfait mais on return ca que si reflection c 1
     reflectedDirection = reflectedDirection * (1.0 / reflectedDirection.getMagnitude());
     Math::Vector3D finalReflectDir;
@@ -59,7 +59,7 @@ RayTracer::hitInfo RayTracer::Sphere::hit(const RayTracer::Ray &ray) const
     } else {
         finalReflectDir = reflectedDirection;
     }
-    
+
     // On rempli la struct au lieu de renvoyer un ray finalement c plus simple avec ca on update le ray og
     RayTracer::hitInfo spherehitInfo;
     spherehitInfo.Hit = true;
