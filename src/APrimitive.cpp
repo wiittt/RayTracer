@@ -28,11 +28,6 @@ RayTracer::Material RayTracer::APrimitive::getMaterial() const
     return _material;
 }
 
-std::string RayTracer::APrimitive::getType() const
-{
-    return _type;
-}
-
 double RayTracer::APrimitive::getDistance(const Math::Point3D &a, const Math::Point3D &b) const
 {   
     double distanceX = a.x - b.x;
