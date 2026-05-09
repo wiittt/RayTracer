@@ -36,7 +36,7 @@ static double random_double(double min, double max)
 }
 
 template <typename T>
-static RayTracer::hitInfo getClosestHit(const RayTracer::Ray &ray, const std::vector<std::shared_ptr<T>> &List)
+static RayTracer::hitInfo getClosestHit(const RayTracer::Ray &ray, const std::vector<std::unique_ptr<T>> &List)
 {
     RayTracer::hitInfo closestHit;
 
@@ -50,7 +50,7 @@ static RayTracer::hitInfo getClosestHit(const RayTracer::Ray &ray, const std::ve
     return closestHit;
 }
 
-static bool bounceOnClosestHit(RayTracer::Ray &ray, const std::vector<std::shared_ptr<RayTracer::IPrimitive>> &PrimitiveList, const std::vector<std::shared_ptr<RayTracer::ILight>> &LightList)
+static bool bounceOnClosestHit(RayTracer::Ray &ray, const std::vector<std::unique_ptr<RayTracer::IPrimitive>> &PrimitiveList, const std::vector<std::unique_ptr<RayTracer::ILight>> &LightList)
 {
     RayTracer::hitInfo closestHit = getClosestHit<RayTracer::IPrimitive>(ray, PrimitiveList);
     RayTracer::hitInfo lightHit = getClosestHit<RayTracer::ILight>(ray, LightList);
@@ -70,7 +70,7 @@ static bool bounceOnClosestHit(RayTracer::Ray &ray, const std::vector<std::share
     }
 }
 
-static void bounceRay(RayTracer::Ray &ray, const std::vector<std::shared_ptr<RayTracer::IPrimitive>> &PrimitiveList, const std::vector<std::shared_ptr<RayTracer::ILight>> &LightList, size_t bounceLimit)
+static void bounceRay(RayTracer::Ray &ray, const std::vector<std::unique_ptr<RayTracer::IPrimitive>> &PrimitiveList, const std::vector<std::unique_ptr<RayTracer::ILight>> &LightList, size_t bounceLimit)
 {
     for (size_t bounceCount = 0; bounceCount < bounceLimit; bounceCount++) {
         if (bounceOnClosestHit(ray, PrimitiveList, LightList))
@@ -81,17 +81,17 @@ static void bounceRay(RayTracer::Ray &ray, const std::vector<std::shared_ptr<Ray
 int main()
 {
     Camera cam;
-    std::vector<std::shared_ptr<RayTracer::IPrimitive>> PrimitiveList;
-    std::vector<std::shared_ptr<RayTracer::ILight>> LightList;
+    std::vector<std::unique_ptr<RayTracer::IPrimitive>> PrimitiveList;
+    std::vector<std::unique_ptr<RayTracer::ILight>> LightList;
     RayTracer::Sphere s(Math::Point3D(0, 0, -1), 0.2, RayTracer::Material(Math::Vector3D(0, 0, 255), 0.2, 0, 0));
     RayTracer::Sphere s1(Math::Point3D(-0.4, 0, -1.2), 0.2, RayTracer::Material(Math::Vector3D(255, 0, 0), 1, 0, 0));
     RayTracer::Sphere planeSphere(Math::Point3D(0.1, -15.2, -1.1), 15, RayTracer::Material(Math::Vector3D(255, 255, 255), 0, 0, 0));
     RayTracer::Light l(Math::Point3D(-0.2, 0.6, -1.1), 0.3, 1.0, Math::Vector3D(255, 255, 255));
     
-    LightList.push_back(std::make_shared<RayTracer::Light>(l));
-    PrimitiveList.push_back(std::make_shared<RayTracer::Sphere>(s));
-    PrimitiveList.push_back(std::make_shared<RayTracer::Sphere>(s1));
-    PrimitiveList.push_back(std::make_shared<RayTracer::Sphere>(planeSphere));
+    LightList.push_back(std::make_unique<RayTracer::Light>(l));
+    PrimitiveList.push_back(std::make_unique<RayTracer::Sphere>(s));
+    PrimitiveList.push_back(std::make_unique<RayTracer::Sphere>(s1));
+    PrimitiveList.push_back(std::make_unique<RayTracer::Sphere>(planeSphere));
     
     int width = cam._resolution[0];
     int height = cam._resolution[1];
