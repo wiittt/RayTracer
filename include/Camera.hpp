@@ -10,6 +10,7 @@
 #include "Point3D.hpp"
 #include "Rectangle3D.hpp"
 #include <vector>
+#include <iostream>
 #define ONE_FOURTY {256, 144}
 #define FOUR_EIGHTY {854, 480}
 #define HD {1920, 1080}
@@ -19,15 +20,15 @@
 
 class Camera {
     public:
-        Camera() : _origin(Math::Point3D(0, 0, 0)), _rotation(0), _resolution(ONE_FOURTY), _fov(90), _screen(_origin) {};
-        Camera(Math::Point3D point, double rotation, std::vector<int> resolution, int fov)
+        Camera() : _origin(Math::Point3D(0, 0, 0)), _rotation(Math::Vector3D()), _resolution(FOUR_EIGHTY), _fov(90), _screen(_origin) {};
+        Camera(Math::Point3D point, Math::Vector3D rotation, std::vector<int> resolution, int fov)
             : _origin(point), _rotation(rotation), _resolution(resolution), _fov(fov), _screen(_origin) {};
         ~Camera() = default;
 
         RayTracer::Ray ray(double u, double v);
 
         Math::Point3D _origin;
-        double _rotation;
+        Math::Vector3D _rotation;
         std::vector<int> _resolution;
         int _fov;
         Rectangle3D _screen;
