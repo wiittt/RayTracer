@@ -8,7 +8,10 @@
 
 NAME    = raytracer
 
-SRC     =	src/Parsing/Parsing.cpp	\
+SRC     =	src/Parsing/parsingPrimitives.cpp	\
+			src/Parsing/parsingCamera.cpp	\
+			src/Parsing/Parsing.cpp	\
+			src/Parsing/parsingAddingElements.cpp	\
 			src/main.cpp	\
 			src/APrimitive.cpp	\
 			src/Rectangle3D.cpp	\
