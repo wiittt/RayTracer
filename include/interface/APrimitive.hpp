@@ -18,7 +18,6 @@ class APrimitive : public IPrimitive {
         double getScale() const;
         Math::Vector3D getRotation() const;
         Material getMaterial() const;
-        std::string getType() const;
 
         void setPosition(const Math::Point3D &pos);
         void setScale(double scale);
@@ -33,8 +32,7 @@ class APrimitive : public IPrimitive {
         double _scale;
         Math::Vector3D _rotation;
         Material _material;
-        std::string _type;
-
+        
 };
 }
 
