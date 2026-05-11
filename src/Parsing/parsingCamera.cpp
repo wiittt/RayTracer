@@ -1,0 +1,69 @@
+/*
+** EPITECH PROJECT, 2026
+** Raytracer
+** File description:
+** parsingCamera
+*/
+
+#include "Parsing.hpp"
+#include "Camera.hpp"
+#include <iostream>
+
+std::unordered_map<std::string, int> Parsing::getCamRotation(void)
+{
+    try {
+        std::unordered_map<std::string, int> camPos;
+
+        camPos.insert({"x", _cfg.lookup("camera.rotation.x")});
+        camPos.insert({"y", _cfg.lookup("camera.rotation.y")});
+        camPos.insert({"z", _cfg.lookup("camera.rotation.z")});
+        return camPos;
+    } catch (const libconfig::SettingNotFoundException &nfex) {
+        std::cout << "Rotation not found" << std::endl;
+        return {};
+    }
+}
+
+std::unordered_map<std::string, int> Parsing::getCamPosition(void)
+{
+    try {
+        std::unordered_map<std::string, int> camPos;
+
+        camPos.insert({"x", _cfg.lookup("camera.position.x")});
+        camPos.insert({"y", _cfg.lookup("camera.position.y")});
+        camPos.insert({"z", _cfg.lookup("camera.position.z")});
+        return camPos;
+    } catch (const libconfig::SettingNotFoundException &nfex) {
+        std::cout << "Position not found" << std::endl;
+        return {};
+    }
+}
+
+Camera Parsing::getCamera(void)
+{
+    try {
+        int width = _cfg.lookup("camera.resolution.width");
+        int height = _cfg.lookup("camera.resolution.height");
+        float fov = _cfg.lookup("camera.fieldOfView");
+        std::unordered_map<std::string, int> camPos = getCamPosition();
+        std::unordered_map<std::string, int> camRot = getCamRotation();
+
+        if (camPos.empty()) {
+            std::cerr << "Error: Camera position is missing or incomplete." << std::endl;
+            return Camera();
+        } else if (camRot.empty()) {
+            std::cerr << "Error: Camera rotation is missing or incomplete." << std::endl;
+            return Camera();
+        }
+        return Camera(Math::Point3D(camPos["x"], camPos["y"], camPos["z"]),
+            Math::Vector3D(camRot["x"], camRot["y"], camRot["z"]),
+            {width, height},
+            fov);
+    } catch(const libconfig::SettingNotFoundException &nfex) {
+        std::cerr << "Camera not found" << std::endl;
+        return Camera();
+    } catch(const libconfig::SettingTypeException &tex) {
+        std::cerr << "Incorrect type for the camera" << std::endl;
+        return Camera();
+    }
+}
