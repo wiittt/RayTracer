@@ -55,7 +55,10 @@ Camera Parsing::getCamera(void)
             std::cerr << "Error: Camera rotation is missing or incomplete." << std::endl;
             return Camera();
         }
-        return Camera(Math::Point3D(camPos["x"], camPos["y"], camPos["z"]), camRot["y"], {width, height}, fov);
+        return Camera(Math::Point3D(camPos["x"], camPos["y"], camPos["z"]),
+            Math::Vector3D(camRot["x"], camRot["y"], camRot["z"]),
+            {width, height},
+            fov);
     } catch(const libconfig::SettingNotFoundException &nfex) {
         std::cerr << "Camera not found" << std::endl;
         return Camera();
