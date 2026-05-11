@@ -14,8 +14,9 @@ SRC     =	src/Parsing/parsingPrimitives.cpp	\
 			src/Parsing/parsingAddingElements.cpp	\
 			src/main.cpp	\
 			src/APrimitive.cpp	\
+			src/primitives/Plane.cpp	\
+			src/ALight.cpp	\
 			src/Rectangle3D.cpp	\
-			src/Light.cpp	\
 			src/Material.cpp	\
 			src/Camera.cpp	\
 			src/Sphere.cpp
