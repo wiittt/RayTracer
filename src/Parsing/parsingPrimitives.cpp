@@ -40,7 +40,7 @@ std::vector<std::unique_ptr<RayTracer::IPrimitive>> Parsing::getPrimitives(void)
 {
     try {
         vectorPrimitives();
-        return std::move(_object);
+        return std::move(_primitives);
     } catch (const std::exception &e) {
         std::cerr << "Error getting primitives: " << e.what() << std::endl;
         return {};

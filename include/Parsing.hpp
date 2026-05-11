@@ -14,6 +14,7 @@
 #include <unordered_map>
 #include "IPrimitive.hpp"
 #include "Camera.hpp"
+#include "Light.hpp"
 
 class Parsing {
     public:
@@ -28,10 +29,12 @@ class Parsing {
         void factoryPrim(std::string &typeName, const libconfig::Setting &element);
         void addSphere(const libconfig::Setting &element);
         //void addPlanes(const libconfig::Setting &element);
+        std::vector<std::unique_ptr<RayTracer::ILight>> getLights(void);
     private:
         const std::string _path;
         libconfig::Config _cfg;
-        std::vector<std::unique_ptr<RayTracer::IPrimitive>> _object;
+        std::vector<std::unique_ptr<RayTracer::IPrimitive>> _primitives;
+        std::vector<std::unique_ptr<RayTracer::ILight>> _lights;
 };
 
 #endif /* !PARSING_HPP_ */

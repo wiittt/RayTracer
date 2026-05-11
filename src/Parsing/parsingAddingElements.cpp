@@ -19,5 +19,5 @@ void Parsing::addSphere(const libconfig::Setting &element)
     int blue = element["color"]["b"];
     RayTracer::Sphere s(Math::Point3D(x, y, z), r, RayTracer::Material(Math::Vector3D(red, green, blue), 0.5, 0, 0));
 
-    _object.push_back(std::make_unique<RayTracer::Sphere>(s));
+    _primitives.push_back(std::make_unique<RayTracer::Sphere>(s));
 }
