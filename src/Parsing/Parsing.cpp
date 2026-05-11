@@ -12,12 +12,10 @@ Parsing::Parsing(const std::string &path) : _path(path)
 {
 }
 
-void Parsing::parseFile()
+void Parsing::parseFile(void)
 {
-    libconfig::Config cfg;
-
     try {
-        cfg.readFile(_path.c_str());
+        _cfg.readFile(_path.c_str());
     } catch(const libconfig::FileIOException &fioex) {
         std::cerr << "Read Error" << _path << std::endl;
         return;

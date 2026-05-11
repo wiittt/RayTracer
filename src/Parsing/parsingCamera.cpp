@@ -9,14 +9,14 @@
 #include "Camera.hpp"
 #include <iostream>
 
-std::unordered_map<std::string, int> Parsing::getCamRotation(const libconfig::Config &cfg)
+std::unordered_map<std::string, int> Parsing::getCamRotation(void)
 {
     try {
         std::unordered_map<std::string, int> camPos;
 
-        camPos.insert({"x", cfg.lookup("camera.rotation.x")});
-        camPos.insert({"y", cfg.lookup("camera.rotation.y")});
-        camPos.insert({"z", cfg.lookup("camera.rotation.z")});
+        camPos.insert({"x", _cfg.lookup("camera.rotation.x")});
+        camPos.insert({"y", _cfg.lookup("camera.rotation.y")});
+        camPos.insert({"z", _cfg.lookup("camera.rotation.z")});
         return camPos;
     } catch (const libconfig::SettingNotFoundException &nfex) {
         std::cout << "Rotation not found" << std::endl;
@@ -24,14 +24,14 @@ std::unordered_map<std::string, int> Parsing::getCamRotation(const libconfig::Co
     }
 }
 
-std::unordered_map<std::string, int> Parsing::getCamPosition(const libconfig::Config &cfg)
+std::unordered_map<std::string, int> Parsing::getCamPosition(void)
 {
     try {
         std::unordered_map<std::string, int> camPos;
 
-        camPos.insert({"x", cfg.lookup("camera.position.x")});
-        camPos.insert({"y", cfg.lookup("camera.position.y")});
-        camPos.insert({"z", cfg.lookup("camera.position.z")});
+        camPos.insert({"x", _cfg.lookup("camera.position.x")});
+        camPos.insert({"y", _cfg.lookup("camera.position.y")});
+        camPos.insert({"z", _cfg.lookup("camera.position.z")});
         return camPos;
     } catch (const libconfig::SettingNotFoundException &nfex) {
         std::cout << "Position not found" << std::endl;
@@ -39,14 +39,14 @@ std::unordered_map<std::string, int> Parsing::getCamPosition(const libconfig::Co
     }
 }
 
-Camera Parsing::getCamera(const libconfig::Config &cfg)
+Camera Parsing::getCamera(void)
 {
     try {
-        int width = cfg.lookup("camera.resolution.width");
-        int height = cfg.lookup("camera.resolution.height");
-        float fov = cfg.lookup("camera.fieldOfView");
-        std::unordered_map<std::string, int> camPos = getCamPosition(cfg);
-        std::unordered_map<std::string, int> camRot = getCamRotation(cfg);
+        int width = _cfg.lookup("camera.resolution.width");
+        int height = _cfg.lookup("camera.resolution.height");
+        float fov = _cfg.lookup("camera.fieldOfView");
+        std::unordered_map<std::string, int> camPos = getCamPosition();
+        std::unordered_map<std::string, int> camRot = getCamRotation();
 
         if (camPos.empty()) {
             std::cerr << "Error: Camera position is missing or incomplete." << std::endl;
