@@ -7,6 +7,7 @@
 #include <iostream>
 #include <vector>
 #include <memory>
+#include "primitives/Plane.hpp"
 #include <algorithm>
 #include <random>
 #include "Sphere.hpp"
@@ -58,7 +59,7 @@ static bool bounceOnClosestHit(RayTracer::Ray &ray, const std::vector<std::uniqu
 
     if (lightHit.Hit && (!closestHit.Hit || lightHit.distance < closestHit.distance))
         closestHit = lightHit;
-    if (!closestHit.Hit)
+    if (!closestHit.Hit && !lightHit.Hit)
         return true;
     if (closestHit.isLight) {
         ray.computeFinalColor(closestHit.material.getColor(), closestHit.material.getluminescence());
@@ -87,8 +88,9 @@ int main()
     RayTracer::Sphere s(Math::Point3D(0, 0, -1), 0.2, RayTracer::Material(Math::Vector3D(0, 0, 255), 0.2, 0, 0));
     RayTracer::Sphere s1(Math::Point3D(-0.4, 0, -1.2), 0.2, RayTracer::Material(Math::Vector3D(255, 0, 0), 1, 0, 0));
     RayTracer::Sphere planeSphere(Math::Point3D(0.1, -15.2, -1.1), 15, RayTracer::Material(Math::Vector3D(255, 255, 255), 0, 0, 0));
-    RayTracer::Light l(Math::Point3D(-0.2, 0.6, -1.1), 0.3, 1.0, Math::Vector3D(255, 255, 255));
-    
+    RayTracer::Light l(Math::Point3D(-0.2, 1.5, -1.1), 1, 1.0, Math::Vector3D(255, 255, 255));
+    //RayTracer::Plane plane(Math::Point3D(0, 0, 0), Math::Vector3D(1, 0, 1), RayTracer::Material(Math::Vector3D(255, 255, 255), 0, 0, 0));
+
     LightList.push_back(std::make_unique<RayTracer::Light>(l));
     PrimitiveList.push_back(std::make_unique<RayTracer::Sphere>(s));
     PrimitiveList.push_back(std::make_unique<RayTracer::Sphere>(s1));

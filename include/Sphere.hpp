@@ -25,10 +25,12 @@ class Sphere : public APrimitive {
         ~Sphere() = default;
 
         hitInfo hit(const RayTracer::Ray &ray) const;
+    
+    protected:
         Math::Vector3D getRandomizedReflection(const Math::Vector3D &normalVect,
             const Math::Vector3D &reflectedDirection) const;
-        
-    private:
+        RayTracer::hitInfo setHitInfo(const RayTracer::Ray &ray,
+            Math::Point3D &hitPoint, Math::Vector3D &finalReflectDir) const;
 };
 }
 
