@@ -4,15 +4,16 @@
 ** File description:
 ** main
 */
-#include "Sphere.hpp"
-#include "Light.hpp"
 #include <iostream>
-#include "Camera.hpp"
 #include <vector>
 #include <memory>
 #include "primitives/Plane.hpp"
 #include <algorithm>
 #include <random>
+#include "Sphere.hpp"
+#include "Light.hpp"
+#include "Camera.hpp"
+#include "primitives/Plane.hpp"
 
 void write_color(const Math::Vector3D &color)
 {
@@ -94,6 +95,12 @@ int main()
     PrimitiveList.push_back(std::make_unique<RayTracer::Sphere>(s));
     PrimitiveList.push_back(std::make_unique<RayTracer::Sphere>(s1));
     PrimitiveList.push_back(std::make_unique<RayTracer::Sphere>(planeSphere));
+    // Ajout d'un plan vertical à droite de la sphère rouge pour qu'il soit visible (couleur verte)
+    PrimitiveList.push_back(std::make_unique<RayTracer::Plane>(
+        Math::Point3D(0.5, 0, 0),
+        Math::Vector3D(-1, 0, 0),
+        RayTracer::Material(Math::Vector3D(0, 255, 0), 0, 0, 0)
+    ));
     
     int width = cam._resolution[0];
     int height = cam._resolution[1];
