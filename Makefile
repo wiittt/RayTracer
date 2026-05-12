@@ -12,6 +12,7 @@ SRC     =	src/Parsing/parsingPrimitives.cpp	\
 			src/Parsing/parsingCamera.cpp	\
 			src/Parsing/Parsing.cpp	\
 			src/Parsing/parsingAddingElements.cpp	\
+			src/Parsing/parsingLights.cpp	\
 			src/main.cpp	\
 			src/APrimitive.cpp	\
 			src/primitives/Plane.cpp	\
