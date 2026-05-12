@@ -20,19 +20,19 @@ void Parsing::vectorPrimitives(void)
     {
         const libconfig::Setting &primitives = _cfg.lookup("primitives");
 
-        for (int i = 0; i < primitives.getLength(); ++i) {
+        for (int i = 0; i < primitives.getLength(); i++) {
             const libconfig::Setting &category = primitives[i];
             std::string typeName = category.getName();
 
-            for (int j = 0; j < category.getLength(); ++j) {
+            for (int j = 0; j < category.getLength(); j++) {
                 const libconfig::Setting &element = category[j];
                 factoryPrim(typeName, element);
             }
         }        
     } catch (const libconfig::SettingNotFoundException &e) {
-        std::cerr << "Error: 'primitives' setting not found in configuration file." << std::endl;
-    } catch (const libconfig::ParseException &e) {
-        std::cerr << "Error parsing configuration file: " << e.getError() << " at line " << e.getLine() << std::endl;
+        std::cerr << "Error: Setting not found: " << e.getPath() << std::endl;
+    } catch (const std::exception &e) {
+        std::cerr << "Error: " << e.what() << std::endl;
     }
 }
 
