@@ -20,7 +20,6 @@ class Parsing {
     public:
         Parsing(const std::string &path);
         ~Parsing() = default;
-        void parseFile(void);
         Camera getCamera(void);
         std::unordered_map<std::string, int> getCamPosition(void);
         std::unordered_map<std::string, int> getCamRotation(void);
@@ -30,6 +29,8 @@ class Parsing {
         void addSphere(const libconfig::Setting &element);
         //void addPlanes(const libconfig::Setting &element);
         std::vector<std::unique_ptr<RayTracer::ILight>> getLights(void);
+        void vectorLights(void);
+        void addLights(const libconfig::Setting &element);
     private:
         const std::string _path;
         libconfig::Config _cfg;
