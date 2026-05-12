@@ -16,8 +16,7 @@ void Parsing::factoryPrim(std::string &typeName, const libconfig::Setting &eleme
 
 void Parsing::vectorPrimitives(void)
 {
-    try
-    {
+    try {
         const libconfig::Setting &primitives = _cfg.lookup("primitives");
 
         for (int i = 0; i < primitives.getLength(); i++) {
