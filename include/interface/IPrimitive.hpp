@@ -9,7 +9,7 @@
 #define IPRIMITIVE_HPP_
 
 #include "Ray.hpp"
-#include "RayTracer.hpp"
+#include "Globals.hpp"
 #include <utility>
 
 namespace RayTracer {

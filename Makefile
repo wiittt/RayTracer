@@ -14,19 +14,20 @@ SRC     =	src/Parsing/parsingPrimitives.cpp	\
 			src/Parsing/parsingAddingElements.cpp	\
 			src/Parsing/parsingLights.cpp	\
 			src/main.cpp	\
-			src/APrimitive.cpp	\
+			src/RayTracer.cpp	\
+			src/primitives/APrimitive.cpp	\
 			src/primitives/Plane.cpp	\
-			src/ALight.cpp	\
-			src/Rectangle3D.cpp	\
-			src/Material.cpp	\
-			src/Camera.cpp	\
-			src/Sphere.cpp
+			src/primitives/ALight.cpp	\
+			src/camera/Rectangle3D.cpp	\
+			src/primitives/Material.cpp	\
+			src/camera/Camera.cpp	\
+			src/primitives/Sphere.cpp
 
 CXX 	= clang++
 
 OBJ     = $(SRC:.cpp=.o)
 
-CXXFLAGS   = -std=c++20 -Wall -Wextra -Werror -iquote include/ -Iinclude/interface/
+CXXFLAGS   = -std=c++20 -Wall -Wextra -Werror -iquote include/ -Iinclude/interface/ -Iinclude/primitives/ -Iinclude/camera/ -Iinclude/math/
 
 LIBCONFIG_FLAGS	=	-lconfig++
 
