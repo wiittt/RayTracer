@@ -35,10 +35,13 @@ void Parsing::addPlanes(const libconfig::Setting &element)
         int r = element["color"]["r"];
         int g = element["color"]["g"];
         int b = element["color"]["b"];
+        double reflectivity = element["reflectivity"];
+        double transparency = element["transparency"];
+        double luminescence = element["luminescence"];
         std::string axe = element["axis"].c_str();
         Math::Vector3D normal = axisToNormal(axe);
 
-        _primitives.push_back(std::make_unique<RayTracer::Plane>(Math::Point3D(x, y, z), normal, RayTracer::Material(Math::Vector3D(r, g, b), 0.5, 0, 0)));
+        _primitives.push_back(std::make_unique<RayTracer::Plane>(Math::Point3D(x, y, z), normal, RayTracer::Material(Math::Vector3D(r, g, b), reflectivity, transparency, luminescence)));
     } catch (const libconfig::SettingNotFoundException &e) {
         std::cerr << "Setting missing in configuration file." << e.getPath() << std::endl;
     } catch (const libconfig::SettingTypeException &e) {
@@ -56,7 +59,10 @@ void Parsing::addSphere(const libconfig::Setting &element)
         int red = element["color"]["r"];
         int green = element["color"]["g"];
         int blue = element["color"]["b"];
-        RayTracer::Sphere s(Math::Point3D(x, y, z), r, RayTracer::Material(Math::Vector3D(red, green, blue), 0.5, 0, 0));
+        double reflectivity = element["reflectivity"];
+        double transparency = element["transparency"];
+        double luminescence = element["luminescence"];
+        RayTracer::Sphere s(Math::Point3D(x, y, z), r, RayTracer::Material(Math::Vector3D(red, green, blue), reflectivity, transparency, luminescence));
 
         _primitives.push_back(std::make_unique<RayTracer::Sphere>(s));
     } catch (const libconfig::SettingNotFoundException &e) {
