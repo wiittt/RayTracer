@@ -12,6 +12,8 @@ void Parsing::factoryPrim(std::string &typeName, const libconfig::Setting &eleme
 {
     if (typeName == "spheres")
         this->addSphere(element);
+    if (typeName == "planes")
+        this->addPlanes(element);
 }
 
 void Parsing::vectorPrimitives(void)
