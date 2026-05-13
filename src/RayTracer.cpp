@@ -15,9 +15,9 @@
 
 void RayTracer::RayTracing::write_color(const Math::Vector3D &color)
 {
-    int x = std::clamp((int)(color.x + 25), 0, 255);
-    int y = std::clamp((int)(color.y + 25), 0, 255);
-    int z = std::clamp((int)(color.z + 25), 0, 255);
+    int x = std::clamp((int)(color.x + _cam._gamma), 0, 255);
+    int y = std::clamp((int)(color.y + _cam._gamma), 0, 255);
+    int z = std::clamp((int)(color.z + _cam._gamma), 0, 255);
 
     _outputFile << x << " " << y << " " << z << "\n";
 }

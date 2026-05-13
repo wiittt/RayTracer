@@ -49,6 +49,7 @@ Camera Parsing::getCamera(void)
         std::unordered_map<std::string, double> camRot = getCamRotation();
         int bounceLimit = _cfg.lookup("camera.bounceLimit");
         int aliasingX = _cfg.lookup("camera.aliasingX");
+        double gamma = _cfg.lookup("camera.gamma");
 
         if (camPos.empty()) {
             std::cerr << "Error: Camera position is missing or incomplete." << std::endl;
@@ -59,7 +60,7 @@ Camera Parsing::getCamera(void)
         }
         return Camera(Math::Point3D(camPos["x"], camPos["y"], camPos["z"]),
             Math::Vector3D(camRot["x"], camRot["y"], camRot["z"]),
-            {width, height}, fov, bounceLimit, aliasingX);
+            {width, height}, fov, bounceLimit, aliasingX, gamma);
     } catch(const libconfig::SettingNotFoundException &e) {
         std::cerr << "Camera Setting not found" << e.what() << std::endl;
         return Camera();
