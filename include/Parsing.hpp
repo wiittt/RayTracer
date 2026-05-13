@@ -21,8 +21,8 @@ class Parsing {
         Parsing(const std::string &path);
         ~Parsing() = default;
         Camera getCamera(void);
-        std::unordered_map<std::string, int> getCamPosition(void);
-        std::unordered_map<std::string, int> getCamRotation(void);
+        std::unordered_map<std::string, double> getCamPosition(void);
+        std::unordered_map<std::string, double> getCamRotation(void);
         std::vector<std::unique_ptr<RayTracer::IPrimitive>> getPrimitives(void);
         void vectorPrimitives(void);
         void factoryPrim(std::string &typeName, const libconfig::Setting &element);
