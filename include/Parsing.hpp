@@ -27,7 +27,8 @@ class Parsing {
         void vectorPrimitives(void);
         void factoryPrim(std::string &typeName, const libconfig::Setting &element);
         void addSphere(const libconfig::Setting &element);
-        //void addPlanes(const libconfig::Setting &element);
+        void addPlanes(const libconfig::Setting &element);
+        Math::Vector3D axisToNormal(const std::string &axe);
         std::vector<std::unique_ptr<RayTracer::ILight>> getLights(void);
         void vectorLights(void);
         void addLights(const libconfig::Setting &element);

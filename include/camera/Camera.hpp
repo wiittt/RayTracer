@@ -21,8 +21,8 @@
 class Camera {
     public:
         Camera() : _origin(Math::Point3D(0, 0, 0)), _rotation(Math::Vector3D()), _resolution(FOUR_EIGHTY), _fov(90), _screen(_origin) {};
-        Camera(Math::Point3D point, Math::Vector3D rotation, std::vector<int> resolution, int fov)
-            : _origin(point), _rotation(rotation), _resolution(resolution), _fov(fov), _screen(_origin) {};
+        Camera(Math::Point3D point, Math::Vector3D rotation, std::vector<int> resolution, int fov, size_t bounceLimit, int aliasingX)
+            : _origin(point), _rotation(rotation), _resolution(resolution), _fov(fov), _screen(_origin), _bounceLimit(bounceLimit), _aliasingX(aliasingX) {};
         ~Camera() = default;
 
         RayTracer::Ray ray(double u, double v);
@@ -32,6 +32,8 @@ class Camera {
         std::vector<int> _resolution;
         int _fov;
         Rectangle3D _screen;
+        size_t _bounceLimit;
+        int _aliasingX;
     protected:
     private:
 };
