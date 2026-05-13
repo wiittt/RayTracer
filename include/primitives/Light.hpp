@@ -9,7 +9,6 @@
 #define LIGHT_HPP_
 #include "Ray.hpp"
 #include "ALight.hpp"
-#include "RayTracer.hpp"
 
 namespace RayTracer {
 class Light : public ALight {
