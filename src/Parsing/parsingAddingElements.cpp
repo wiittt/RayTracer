@@ -29,9 +29,9 @@ Math::Vector3D Parsing::axisToNormal(const std::string &axe)
 void Parsing::addPlanes(const libconfig::Setting &element)
 {
     try {
-        int x = element["x"];
-        int y = element["y"];
-        int z = element["z"];
+        double x = element["x"];
+        double y = element["y"];
+        double z = element["z"];
         int r = element["color"]["r"];
         int g = element["color"]["g"];
         int b = element["color"]["b"];
@@ -52,10 +52,10 @@ void Parsing::addPlanes(const libconfig::Setting &element)
 void Parsing::addSphere(const libconfig::Setting &element)
 {
     try {
-        int x = element["x"];
-        int y = element["y"];
-        int z = element["z"];
-        int r = element["r"];
+        double x = element["x"];
+        double y = element["y"];
+        double z = element["z"];
+        double r = element["r"];
         int red = element["color"]["r"];
         int green = element["color"]["g"];
         int blue = element["color"]["b"];

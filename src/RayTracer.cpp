@@ -73,7 +73,7 @@ bool RayTracer::RayTracing::bounceOnClosestHit(RayTracer::Ray &ray) const
 
 void RayTracer::RayTracing::bounceRay(RayTracer::Ray &ray) const
 {
-    for (size_t bounceCount = 0; bounceCount < _bounceLimit; bounceCount++) {
+    for (size_t bounceCount = 0; bounceCount < _cam._bounceLimit; bounceCount++) {
         if (bounceOnClosestHit(ray))
             break;
     }
@@ -81,20 +81,20 @@ void RayTracer::RayTracing::bounceRay(RayTracer::Ray &ray) const
 
 void RayTracer::RayTracing::renderPixel(int x, int y)
 {
-    double u = (x + random_double(0, 1)) / (_cam._resolution[0] - 1);
-    double v = (y + random_double(0, 1)) / (_cam._resolution[1] - 1);
     Math::Vector3D pixelColor(0, 0, 0);
-    RayTracer::Ray ray = _cam.ray(u, v);
 
-    for (size_t aaX = 0; aaX < _antiAliasingX; aaX++) {
+    for (int aaX = 0; aaX < _cam._aliasingX; aaX++) {
+        double u = (x + random_double(0, 1)) / (_cam._resolution[0] - 1);
+        double v = (y + random_double(0, 1)) / (_cam._resolution[1] - 1);
+        RayTracer::Ray ray = _cam.ray(u, v);
         bounceRay(ray);
         pixelColor.x += ray.color.x;
         pixelColor.y += ray.color.y;
         pixelColor.z += ray.color.z;
     }
-    pixelColor.x /= _antiAliasingX;
-    pixelColor.y /= _antiAliasingX;
-    pixelColor.z /= _antiAliasingX;
+    pixelColor.x /= _cam._aliasingX;
+    pixelColor.y /= _cam._aliasingX;
+    pixelColor.z /= _cam._aliasingX;
     write_color(pixelColor);
 }
 
@@ -114,13 +114,6 @@ void RayTracer::RayTracing::initRayTracing(const char *config)
     _cam = parser.getCamera();
     _primitiveList = parser.getPrimitives();
     _lightList = parser.getLights();
-
-    // A rajouter dans le parsing
-    size_t bounceLimit = 5;
-    int aliasingX = 64;
-    _bounceLimit = bounceLimit;
-    _antiAliasingX = aliasingX;
-
     std::string outputFileName = "output.ppm";
     _outputFile.open(outputFileName, std::ios::out | std::ios::trunc);
     if (!_outputFile.is_open()) {

@@ -9,9 +9,9 @@
 
 void Parsing::addLights(const libconfig::Setting &element)
 {
-    int x = element["x"];
-    int y = element["y"];
-    int z = element["z"];
+    double x = element["x"];
+    double y = element["y"];
+    double z = element["z"];
     int r = element["color"]["r"];
     int g = element["color"]["g"];
     int b = element["color"]["b"];

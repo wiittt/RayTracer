@@ -9,10 +9,10 @@
 #include "Camera.hpp"
 #include <iostream>
 
-std::unordered_map<std::string, int> Parsing::getCamRotation(void)
+std::unordered_map<std::string, double> Parsing::getCamRotation(void)
 {
     try {
-        std::unordered_map<std::string, int> camPos;
+        std::unordered_map<std::string, double> camPos;
 
         camPos.insert({"x", _cfg.lookup("camera.rotation.x")});
         camPos.insert({"y", _cfg.lookup("camera.rotation.y")});
@@ -24,10 +24,10 @@ std::unordered_map<std::string, int> Parsing::getCamRotation(void)
     }
 }
 
-std::unordered_map<std::string, int> Parsing::getCamPosition(void)
+std::unordered_map<std::string, double> Parsing::getCamPosition(void)
 {
     try {
-        std::unordered_map<std::string, int> camPos;
+        std::unordered_map<std::string, double> camPos;
 
         camPos.insert({"x", _cfg.lookup("camera.position.x")});
         camPos.insert({"y", _cfg.lookup("camera.position.y")});
@@ -45,9 +45,9 @@ Camera Parsing::getCamera(void)
         int width = _cfg.lookup("camera.resolution.width");
         int height = _cfg.lookup("camera.resolution.height");
         float fov = _cfg.lookup("camera.fieldOfView");
-        std::unordered_map<std::string, int> camPos = getCamPosition();
-        std::unordered_map<std::string, int> camRot = getCamRotation();
-        size_t bounceLimit = _cfg.lookup("camera.bounceLimit");
+        std::unordered_map<std::string, double> camPos = getCamPosition();
+        std::unordered_map<std::string, double> camRot = getCamRotation();
+        int bounceLimit = _cfg.lookup("camera.bounceLimit");
         int aliasingX = _cfg.lookup("camera.aliasingX");
 
         if (camPos.empty()) {
