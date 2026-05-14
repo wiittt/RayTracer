@@ -22,4 +22,4 @@ The project uses Libconfig++ to parse configuration files.
 |--------------------|----------------------------------------------------------|
 | `camera`           | resolution, position, rotation, fieldOfView, bounceLimit, aliasingX, gamma |
 | `lights`           | List of lights: type (point), position (x y z) color (r g b) |
-| `primitives`       | List of primitives: type (sphere, plane), position (x y z), radius (r) for sphere, axis (x/y/z) for plane, color (r g b), reflectivity, transparency, luminescence |
+| `primitives`       | List of primitives: type (sphere, plane, cone), position (x y z), radius (r) for sphere, axis (x/y/z) for plane/cone, angle for cone, color (r g b), reflectivity, transparency, luminescence |
