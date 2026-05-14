@@ -8,6 +8,7 @@
 #include "Parsing.hpp"
 #include "Sphere.hpp"
 #include "primitives/Plane.hpp"
+#include "primitives/Cone.hpp"
 
 Math::Vector3D Parsing::axisToNormal(const std::string &axe)
 {
@@ -65,6 +66,30 @@ void Parsing::addSphere(const libconfig::Setting &element)
         RayTracer::Sphere s(Math::Point3D(x, y, z), r, RayTracer::Material(Math::Vector3D(red, green, blue), reflectivity, transparency, luminescence));
 
         _primitives.push_back(std::make_unique<RayTracer::Sphere>(s));
+    } catch (const libconfig::SettingNotFoundException &e) {
+        std::cerr << "Setting missing in configuration file." << e.getPath() << std::endl;
+    } catch (const libconfig::SettingTypeException &e) {
+        std::cerr << "Setting has invalid type." << e.getPath() << std::endl;
+    }
+}
+
+void Parsing::addCones(const libconfig::Setting &element)
+{
+    try {
+        double x = element["x"];
+        double y = element["y"];
+        double z = element["z"];
+        int r = element["color"]["r"];
+        int g = element["color"]["g"];
+        int b = element["color"]["b"];
+        double reflectivity = element["reflectivity"];
+        double transparency = element["transparency"];
+        double luminescence = element["luminescence"];
+        std::string axe = element["axis"].c_str();
+        double angle = element["angle"];
+        Math::Vector3D normal = axisToNormal(axe);
+
+        _primitives.push_back(std::make_unique<RayTracer::Cone>(Math::Point3D(x, y, z), normal, angle, RayTracer::Material(Math::Vector3D(r, g, b), reflectivity, transparency, luminescence)));
     } catch (const libconfig::SettingNotFoundException &e) {
         std::cerr << "Setting missing in configuration file." << e.getPath() << std::endl;
     } catch (const libconfig::SettingTypeException &e) {
