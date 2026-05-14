@@ -17,6 +17,7 @@ SRC     =	src/Parsing/parsingPrimitives.cpp	\
 			src/RayTracer.cpp	\
 			src/primitives/APrimitive.cpp	\
 			src/primitives/Plane.cpp	\
+			src/primitives/Cone.cpp	\
 			src/primitives/ALight.cpp	\
 			src/camera/Rectangle3D.cpp	\
 			src/primitives/Material.cpp	\
