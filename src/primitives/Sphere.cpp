@@ -61,6 +61,8 @@ RayTracer::hitInfo RayTracer::Sphere::hit(const RayTracer::Ray &ray) const
     if (d < 0)
         return RayTracer::hitInfo();
     double intersection = (-b - std::sqrt(d)) / (2.0 * a);
+    if (intersection < 0.001)
+        return RayTracer::hitInfo();
     Math::Point3D hitPoint = ray._origin + (ray._direction * intersection);
     Math::Vector3D normalVect(hitPoint.x - _pos.x, hitPoint.y - _pos.y, hitPoint.z - _pos.z);
     normalVect = normalVect * (1.0 / normalVect.getMagnitude());
