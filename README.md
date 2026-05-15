@@ -18,14 +18,11 @@ Other targets:
 ## Usage
 
 ```bash
-./raytracer exemples/conf.cfg > output.ppm
+./raytracer exemples/conf.cfg
 ```
 
-The output is written to stdout, so redirect it to a `.ppm` file. You can open `.ppm` files with most image viewers (GIMP, feh, etc.) or convert them with ImageMagick:
+The output is written to a .ppm file named `output`.
 
-```bash
-convert output.ppm output.png
-```
 
 ## Scene configuration
 
