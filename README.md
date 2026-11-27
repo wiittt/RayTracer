@@ -2,6 +2,9 @@
 
 The program reads a scene description from a config file and outputs a rendered image in PPM format. The rendering is done by tracing rays from the camera into the scene, bouncing them off surfaces, and computing the final color based on the materials and lights they hit.
 
+<img width="1614" height="904" alt="KeyNote RayTracer" src="https://github.com/user-attachments/assets/f219d7d9-1d8b-457f-8673-6eb9f9855082" />
+
+
 ## Build
 
 ```bash
